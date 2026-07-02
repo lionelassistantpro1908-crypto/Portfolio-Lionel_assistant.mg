@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakotoarisoa Lionel — Assistant Virtuel Polyvalent</title>
+  <meta name="description" content="Assistant virtuel polyvalent spécialisé en community management, montage vidéo, design graphique et téléprospection. Basé à Madagascar, disponible à distance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-50:  #E1F5EE;
+      --green-100: #9FE1CB;
+      --green-500: #1D9E75;
+      --green-700: #0F6E56;
+      --green-900: #04342C;
+      --text-main: #f0f0f0;
+      --text-muted: #a8a8a8;
+      --text-faint: #6f7a76;
+      --bg: #0a0f0d;
+      --bg-soft: #131a17;
+      --border: rgba(255,255,255,0.09);
+      --border-strong: rgba(255,255,255,0.2);
+      --radius-md: 8px;
+      --radius-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); line-height: 1.6; position: relative; overflow-x: hidden; }
+
+    /* ── ANIMATED FUTURISTIC BEAM BACKGROUND ── */
+    .bg-fx {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, #0f2a20 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, #0c2119 0%, transparent 55%),
+        var(--bg);
+    }
+    .bg-fx::before {
+      content: ''; position: absolute; inset: -20%;
+      background-image:
+        linear-gradient(rgba(29,158,117,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,158,117,.07) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 0%, transparent 75%);
+      animation: gridDrift 40s linear infinite;
+    }
+    @keyframes gridDrift { 0% { transform: translate(0,0); } 100% { transform: translate(42px,42px); } }
+    .beam {
+      position: absolute; top: -15%; width: 180px; height: 140%;
+      background: linear-gradient(180deg, transparent 0%, rgba(29,158,117,.28) 45%, rgba(159,225,203,.14) 58%, transparent 100%);
+      filter: blur(28px); transform: rotate(14deg);
+      animation: beamDrift 16s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+    .beam.b1 { left: -8%;  animation-delay: 0s;   }
+    .beam.b2 { left: 14%;  width: 120px; animation-duration: 20s; animation-delay: -5s; opacity: .8; }
+    .beam.b3 { left: 40%;  width: 220px; animation-duration: 24s; animation-delay: -10s; }
+    .beam.b4 { left: 63%;  width: 140px; animation-duration: 18s; animation-delay: -3s; opacity: .7; }
+    .beam.b5 { left: 85%;  width: 200px; animation-duration: 22s; animation-delay: -8s; }
+    @keyframes beamDrift {
+      0%, 100% { transform: translateX(0) rotate(14deg); opacity: .45; }
+      50%      { transform: translateX(70px) rotate(19deg); opacity: .9; }
+    }
+    .bg-fx .glow {
+      position: absolute; width: 60vw; height: 60vw; max-width: 700px; max-height: 700px;
+      top: -10%; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(29,158,117,.16) 0%, transparent 70%);
+      animation: glowPulse 10s ease-in-out infinite;
+    }
+    @keyframes glowPulse { 0%,100% { opacity:.6; } 50% { opacity: 1; } }
+    @media (max-width: 620px) { .beam { width: 90px; } }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg); border-bottom: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 56px;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--text-main); text-decoration: none; }
+    .nav-logo span { color: var(--green-500); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--green-500); }
+    .nav-cta { font-size: 13px; font-weight: 500; background: var(--green-500); color: #fff; text-decoration: none; padding: 7px 18px; border-radius: var(--radius-md); transition: background .2s; }
+    .nav-cta:hover { background: var(--green-700); }
+
+    /* HERO */
+    .hero { max-width: 880px; margin: 0 auto; padding: 5rem 2rem 4rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; border-bottom: 0.5px solid var(--border); }
+    .hero-eyebrow { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--green-500); font-weight: 500; margin-bottom: 1.2rem; }
+    .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(38px, 6vw, 60px); font-weight: 700; line-height: 1.05; color: var(--text-main); margin-bottom: .5rem; }
+    .hero-role { font-size: 15px; color: var(--text-muted); margin-bottom: 1.8rem; letter-spacing: .02em; }
+    .hero-tagline { font-size: 20px; font-weight: 400; color: var(--text-main); max-width: 480px; line-height: 1.5; margin-bottom: 2.2rem; }
+    .hero-tagline strong { color: var(--green-500); font-weight: 500; }
+    .hero-contacts { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+    .hero-contact {
+      display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-muted);
+      text-decoration: none; transition: color .2s, background .2s, border-color .2s, transform .15s;
+      background: var(--bg-soft); border: 0.5px solid var(--border); padding: 8px 14px; border-radius: 99px;
+    }
+    a.hero-contact:hover { color: var(--green-500); border-color: var(--green-500); background: #082e22; transform: translateY(-1px); }
+    a.hero-contact:active { transform: translateY(0); }
+    .hero-contact svg { width: 15px; height: 15px; stroke: var(--green-500); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .hero-contact.is-location { background: transparent; border-color: transparent; padding: 8px 4px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { font-size: 11px; padding: 4px 11px; background: #082e22; color: #5DCAA5; border-radius: 99px; }
+    .hero-avatar { width: 140px; height: 140px; border-radius: 50%; background: #082e22; border: 2px solid var(--green-500); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hero-avatar-initials { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 700; color: var(--green-500); line-height: 1; }
+
+    /* CONTAINER */
+    .container { max-width: 880px; margin: 0 auto; padding: 0 2rem; }
+
+    /* SECTION */
+    section { padding: 3.5rem 0; border-bottom: 0.5px solid var(--border); }
+    .section-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--green-500); font-weight: 500; margin-bottom: 1rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(24px, 4vw, 32px); font-weight: 700; color: var(--text-main); margin-bottom: .6rem; }
+    .section-sub { font-size: 15px; color: var(--text-muted); max-width: 520px; line-height: 1.65; margin-bottom: 2.5rem; }
+
+    /* SERVICES GRID */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .service-card {
+      background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg);
+      padding: 1.4rem 1.2rem; transition: border-color .2s, box-shadow .2s;
+      cursor: pointer; position: relative;
+    }
+    .service-card:hover { border-color: var(--green-500); box-shadow: 0 0 0 3px rgba(29,158,117,.08); }
+    .service-card:hover .service-hint { opacity: 1; }
+    .service-hint {
+      position: absolute; bottom: 1rem; right: 1rem;
+      font-size: 11px; color: var(--green-500); font-weight: 500;
+      opacity: 0; transition: opacity .2s;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .service-hint svg { width: 12px; height: 12px; stroke: var(--green-500); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .service-icon { width: 40px; height: 40px; background: #082e22; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .service-icon svg { width: 20px; height: 20px; stroke: var(--green-700); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .service-name { font-size: 15px; font-weight: 500; color: var(--text-main); margin-bottom: .4rem; }
+    .service-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* SKILLS */
+    .skills-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { font-size: 13px; padding: 6px 14px; background: var(--bg-soft); border: 0.5px solid var(--border); color: var(--text-muted); border-radius: 99px; transition: background .2s, color .2s, border-color .2s; }
+    .skill-tag:hover { background: #082e22; color: #5DCAA5; border-color: var(--green-500); }
+
+    /* WHY */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .why-card { background: var(--bg-soft); border-radius: var(--radius-lg); padding: 1.2rem; display: flex; gap: 12px; border: 0.5px solid var(--border); }
+    .why-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--green-100); line-height: 1; min-width: 34px; }
+    .why-body strong { display: block; font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 3px; }
+    .why-body p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* PROCESS */
+    .process-steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 18px; padding: 1.1rem 0; border-bottom: 0.5px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .step-dot { width: 30px; height: 30px; border-radius: 50%; background: #082e22; border: 1.5px solid var(--green-500); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .step-dot span { font-size: 11px; font-weight: 500; color: var(--green-700); }
+    .step-title { font-size: 15px; font-weight: 500; color: var(--text-main); margin-bottom: 3px; }
+    .step-detail { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* CTA */
+    .cta-section { padding: 4rem 0; text-align: center; }
+    .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 36px); font-weight: 700; color: var(--text-main); margin-bottom: .6rem; }
+    .cta-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 2rem; }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s, border-color .2s; cursor: pointer; border: 0.5px solid transparent; }
+    .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-primary { background: var(--green-500); color: #fff; border-color: var(--green-500); }
+    .btn-primary:hover { background: var(--green-700); border-color: var(--green-700); }
+    .btn-outline { background: transparent; color: var(--text-main); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--bg-soft); }
+
+    /* FOOTER */
+    footer { border-top: 0.5px solid var(--border); padding: 1.8rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--text-main); }
+    .footer-copy { font-size: 12px; color: var(--text-faint); }
+
+    /* ── MODAL OVERLAY ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg); border-radius: var(--radius-lg);
+      max-width: 740px; width: 100%; max-height: 88vh;
+      overflow-y: auto; position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+      animation: modalIn .22s ease;
+    }
+    @keyframes modalIn { from { opacity:0; transform: translateY(16px) scale(.97); } to { opacity:1; transform: none; } }
+    .modal-close {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.4rem; background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .modal-close-title { font-size: 14px; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+    .modal-close-title svg { width: 16px; height: 16px; stroke: var(--green-500); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .modal-close-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: 0.5px solid var(--border);
+      background: var(--bg-soft); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 18px; transition: background .2s;
+    }
+    .modal-close-btn:hover { background: var(--border); }
+    .modal-body { padding: 1.8rem 1.6rem 2rem; }
+    .modal-intro { font-size: 15px; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.8rem; }
+
+    /* VIDEO GRID inside modal */
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 2rem; }
+    .video-item label { display: block; font-size: 12px; color: var(--text-faint); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .1em; }
+    .video-item video { width: 100%; border-radius: var(--radius-md); border: 0.5px solid var(--border); background: #000; display: block; }
+
+    /* ACCOMPLISHMENTS */
+    .accomplishments { display: flex; flex-direction: column; gap: 10px; }
+    .acc-item { display: flex; gap: 12px; padding: .85rem 1rem; background: var(--bg-soft); border-radius: var(--radius-md); align-items: flex-start; border: 0.5px solid var(--border); }
+    .acc-icon { width: 32px; height: 32px; border-radius: 8px; background: #082e22; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .acc-icon svg { width: 16px; height: 16px; stroke: var(--green-700); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .acc-title { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
+    .acc-detail { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* MODAL TAGS */
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1.4rem; }
+    .modal-tag { font-size: 12px; padding: 4px 12px; background: #082e22; color: #5DCAA5; border-radius: 99px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 620px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-avatar { display: none; }
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .container { padding: 0 1.2rem; }
+      .hero { padding: 3rem 1.2rem 2.5rem; }
+      section { padding: 2.5rem 0; }
+      .modal { max-height: 92vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FOND ANIMÉ : faisceaux futuristes -->
+<div class="bg-fx" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="beam b1"></div>
+  <div class="beam b2"></div>
+  <div class="beam b3"></div>
+  <div class="beam b4"></div>
+  <div class="beam b5"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">L<span>.</span>Rakotoarisoa</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:lionelassistantpro1908@gmail.com" class="nav-cta">Me contacter</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <p class="hero-eyebrow">Assistant virtuel professionnel · Madagascar</p>
+    <h1 class="hero-name">Rakotoarisoa<br>Lionel</h1>
+    <p class="hero-role">Assistant Virtuel Polyvalent</p>
+    <p class="hero-tagline">Je prends en charge votre <strong>présence digitale</strong>, votre communication et vos leads — pour que vous vous concentrez sur l'essentiel.</p>
+    <div class="hero-contacts">
+      <a class="hero-contact" href="mailto:lionelassistantpro1908@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        lionelassistantpro1908@gmail.com
+      </a>
+      <a class="hero-contact" href="tel:+261349364380">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.39a2 2 0 0 1 1.99-2.18H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +261 34 93 643 80
+      </a>
+      <a class="hero-contact" href="https://wa.me/261349364380" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+      <a class="hero-contact" href="https://www.facebook.com/lionel.rktarisu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+      <span class="hero-contact is-location">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Madagascar · Disponible à distance
+      </span>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Community Management</span>
+      <span class="badge">Montage Vidéo</span>
+      <span class="badge">Design Graphique</span>
+      <span class="badge">Téléprospection</span>
+    </div>
+  </div>
+  <div class="hero-avatar" aria-hidden="true">
+    <span class="hero-avatar-initials">RL</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">Mes services</p>
+    <h2 class="section-title">Ce que je fais pour vous</h2>
+    <p class="section-sub">Quatre expertises complémentaires pour booster votre activité, gérer votre image et multiplier vos opportunités commerciales. <em style="font-style:normal;color:var(--green-500)">Cliquez sur un service pour en savoir plus.</em></p>
+    <div class="services-grid">
+
+      <!-- Community Management -->
+      <div class="service-card" onclick="openModal('modal-cm')" role="button" tabindex="0" aria-label="Voir les détails Community Management">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <p class="service-name">Community Management</p>
+        <p class="service-desc">Animation de réseaux sociaux, création de contenu, engagement de votre communauté et croissance de votre audience.</p>
+        <span class="service-hint">Voir plus <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </div>
+
+      <!-- Montage Vidéo -->
+      <div class="service-card" onclick="openModal('modal-video')" role="button" tabindex="0" aria-label="Voir les détails Montage Vidéo">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <p class="service-name">Montage Vidéo</p>
+        <p class="service-desc">Reels, shorts, vidéos promotionnelles et clips dynamiques adaptés à votre identité et à votre audience cible.</p>
+        <span class="service-hint">Voir réalisations <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </div>
+
+      <!-- Design Graphique -->
+      <div class="service-card" onclick="openModal('modal-design')" role="button" tabindex="0" aria-label="Voir les détails Design Graphique">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="service-name">Design Graphique</p>
+        <p class="service-desc">Visuels percutants, flyers, logos, bannières et identité visuelle pour une marque mémorable et cohérente.</p>
+        <span class="service-hint">Voir plus <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </div>
+
+      <!-- Téléprospection -->
+      <div class="service-card" onclick="openModal('modal-tele')" role="button" tabindex="0" aria-label="Voir les détails Téléprospection">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.39a2 2 0 0 1 1.99-2.18H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <p class="service-name">Téléprospection</p>
+        <p class="service-desc">Prospection téléphonique ciblée, qualification de leads et prise de rendez-vous pour alimenter votre pipeline commercial.</p>
+        <span class="service-hint">Voir plus <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section id="competences">
+  <div class="container">
+    <p class="section-label">Compétences</p>
+    <h2 class="section-title">Outils & maîtrises</h2>
+    <p class="section-sub">Les technologies et plateformes que j'utilise au quotidien pour vous livrer des résultats de qualité.</p>
+    <div class="skills-cloud">
+      <span class="skill-tag">Instagram · Facebook · TikTok</span>
+      <span class="skill-tag">LinkedIn</span>
+      <span class="skill-tag">CapCut</span>
+      <span class="skill-tag">Adobe Premiere Pro</span>
+      <span class="skill-tag">Canva</span>
+      <span class="skill-tag">Adobe Photoshop</span>
+      <span class="skill-tag">Stratégie éditoriale</span>
+      <span class="skill-tag">Calendrier éditorial</span>
+      <span class="skill-tag">Prise de rendez-vous</span>
+      <span class="skill-tag">Script d'appel</span>
+      <span class="skill-tag">Google Workspace</span>
+      <span class="skill-tag">Reporting mensuel</span>
+      <span class="skill-tag">Rédaction web</span>
+      <span class="skill-tag">Gestion de projet</span>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI MOI -->
+<section id="avantages">
+  <div class="container">
+    <p class="section-label">Pourquoi moi</p>
+    <h2 class="section-title">Vos avantages</h2>
+    <p class="section-sub">Travailler avec moi, c'est choisir la réactivité, la polyvalence et un engagement total envers vos résultats.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-num">1</span>
+        <div class="why-body"><strong>Interlocuteur unique</strong><p>Un seul contact pour 4 missions différentes — zéro friction, toute l'efficacité.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-num">2</span>
+        <div class="why-body"><strong>100 % à distance</strong><p>Basé à Madagascar, je collabore avec des clients partout dans le monde, en français.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-num">3</span>
+        <div class="why-body"><strong>Réactivité garantie</strong><p>Disponible 6j/7, je réponds rapidement et m'adapte à vos urgences et vos créneaux.</p></div>
+      </div>
+      <div class="why-card">
+        <span class="why-num">4</span>
+        <div class="why-body"><strong>Tarifs compétitifs</strong><p>La qualité d'un freelance senior à des tarifs adaptés aux PME et entrepreneurs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section id="methode">
+  <div class="container">
+    <p class="section-label">Ma méthode</p>
+    <h2 class="section-title">Comment je travaille</h2>
+    <p class="section-sub">Un processus clair du brief aux résultats, sans mauvaises surprises.</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-dot"><span>01</span></div>
+        <div><p class="step-title">Brief & découverte</p><p class="step-detail">Un appel pour comprendre votre activité, vos objectifs et vos attentes. Je pose les bonnes questions dès le départ pour éviter les allers-retours.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span>02</span></div>
+        <div><p class="step-title">Proposition & planning</p><p class="step-detail">Je vous envoie une proposition détaillée avec les livrables, les délais et le tarif. Tout est clair et validé avant de démarrer.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span>03</span></div>
+        <div><p class="step-title">Exécution & suivi</p><p class="step-detail">Je produis les livrables avec des points d'étape réguliers pour que vous restiez informé(e) et maître(sse) du projet à chaque instant.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-dot"><span>04</span></div>
+        <div><p class="step-title">Livraison & reporting</p><p class="step-detail">Un rapport de résultats en fin de mission et des ajustements si nécessaire — votre satisfaction est la priorité absolue.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-bottom: none;">
+  <div class="container">
+    <div class="cta-section">
+      <h2 class="cta-title">Prêt à collaborer ?</h2>
+      <p class="cta-sub">Discutons de votre projet — première consultation gratuite et sans engagement.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="mailto:lionelassistantpro1908@gmail.com">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          M'envoyer un email
+        </a>
+        <a class="btn btn-outline" href="tel:+261349364380">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.39a2 2 0 0 1 1.99-2.18H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +261 34 93 643 80
+        </a>
+        <a class="btn btn-outline" href="https://wa.me/261349364380" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-outline" href="https://www.facebook.com/lionel.rktarisu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Rakotoarisoa Lionel</span>
+  <span class="footer-copy">Assistant Virtuel Polyvalent · Madagascar · <a href="mailto:lionelassistantpro1908@gmail.com" style="color:inherit">lionelassistantpro1908@gmail.com</a></span>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════ -->
+
+<!-- MODAL: Community Management -->
+<div class="modal-overlay" id="modal-cm" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="modal">
+    <div class="modal-close">
+      <span class="modal-close-title">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span id="cm-title">Community Management</span>
+      </span>
+      <button class="modal-close-btn" onclick="closeModal('modal-cm')" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">Je prends en charge votre présence sur les réseaux sociaux de A à Z : stratégie, création de contenu, planification, publication et animation de votre communauté. Mon objectif : transformer vos abonnés en clients fidèles.</p>
+      <div class="accomplishments">
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div><p class="acc-title">Croissance d'audience organique</p><p class="acc-detail">Gestion complète de comptes Instagram et Facebook avec une stratégie de contenu régulière, augmentation de l'engagement et du nombre d'abonnés qualifiés.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+          <div><p class="acc-title">Calendrier éditorial structuré</p><p class="acc-detail">Planification mensuelle des publications, thématiques, formats (posts, stories, reels) et horaires optimaux selon l'audience cible.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><p class="acc-title">Animation & modération</p><p class="acc-detail">Réponse aux commentaires et messages, modération de la communauté et gestion des avis pour maintenir une image positive et engageante.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div><p class="acc-title">Reporting & analyse de performance</p><p class="acc-detail">Rapport mensuel des statistiques clés (portée, impressions, taux d'engagement, croissance) avec recommandations pour optimiser la stratégie.</p></div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">Instagram</span>
+        <span class="modal-tag">Facebook</span>
+        <span class="modal-tag">TikTok</span>
+        <span class="modal-tag">LinkedIn</span>
+        <span class="modal-tag">Stratégie éditoriale</span>
+        <span class="modal-tag">Création de contenu</span>
+        <span class="modal-tag">Reporting</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Montage Vidéo -->
+<div class="modal-overlay" id="modal-video" role="dialog" aria-modal="true" aria-labelledby="video-title">
+  <div class="modal">
+    <div class="modal-close">
+      <span class="modal-close-title">
+        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span id="video-title">Montage Vidéo — Mes réalisations</span>
+      </span>
+      <button class="modal-close-btn" onclick="closeModal('modal-video')" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">Je crée des vidéos dynamiques et professionnelles adaptées à chaque plateforme : reels percutants, shorts engageants, vidéos promotionnelles et présentations de marque. Voici quelques-unes de mes réalisations.</p>
+      <div class="video-grid">
+        <div class="video-item">
+          <label>Réalisation 1</label>
+          <video controls preload="metadata">
+            <source src="video1.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        <div class="video-item">
+          <label>Réalisation 2</label>
+          <video controls preload="metadata">
+            <source src="video2.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+      </div>
+      <div class="accomplishments">
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div><p class="acc-title">Reels & Shorts réseaux sociaux</p><p class="acc-detail">Montage de vidéos courtes et dynamiques pour Instagram, TikTok et YouTube Shorts, avec transitions fluides, textes animés et musique adaptée.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+          <div><p class="acc-title">Vidéos promotionnelles</p><p class="acc-detail">Création de vidéos de présentation produit/service, publicités et teasers pour campagnes digitales avec un rendu professionnel et accrocheur.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div><p class="acc-title">Post-production soignée</p><p class="acc-detail">Étalonnage colorimétrique, sous-titrage, habillage graphique et intégration de logo pour un résultat à l'image de votre marque.</p></div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">CapCut</span>
+        <span class="modal-tag">Adobe Premiere Pro</span>
+        <span class="modal-tag">Reels</span>
+        <span class="modal-tag">Shorts</span>
+        <span class="modal-tag">Motion design</span>
+        <span class="modal-tag">Sous-titrage</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Design Graphique -->
+<div class="modal-overlay" id="modal-design" role="dialog" aria-modal="true" aria-labelledby="design-title">
+  <div class="modal">
+    <div class="modal-close">
+      <span class="modal-close-title">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="design-title">Design Graphique</span>
+      </span>
+      <button class="modal-close-btn" onclick="closeModal('modal-design')" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">Je conçois des visuels percutants qui renforcent votre identité de marque et captent l'attention de votre audience cible. Du flyer à l'identité visuelle complète, chaque création est pensée pour convertir.</p>
+      <div class="accomplishments">
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+          <div><p class="acc-title">Visuels pour réseaux sociaux</p><p class="acc-detail">Création de posts, stories, bannières et templates personnalisés pour Instagram, Facebook et LinkedIn — formats optimisés pour chaque plateforme.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><p class="acc-title">Flyers & supports print</p><p class="acc-detail">Conception de flyers événementiels, affiches publicitaires, cartes de visite et brochures prêts à l'impression en haute résolution.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+          <div><p class="acc-title">Identité visuelle & logo</p><p class="acc-detail">Création ou refonte de logo, charte graphique complète (couleurs, typographies, règles d'usage) pour une image de marque cohérente et professionnelle.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div><p class="acc-title">Miniatures & thumbnails vidéo</p><p class="acc-detail">Conception de miniatures YouTube et couvertures vidéo qui maximisent le taux de clics grâce à un design accrocheur et lisible.</p></div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">Canva</span>
+        <span class="modal-tag">Adobe Photoshop</span>
+        <span class="modal-tag">Identité visuelle</span>
+        <span class="modal-tag">Logo</span>
+        <span class="modal-tag">Flyers</span>
+        <span class="modal-tag">Réseaux sociaux</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Téléprospection -->
+<div class="modal-overlay" id="modal-tele" role="dialog" aria-modal="true" aria-labelledby="tele-title">
+  <div class="modal">
+    <div class="modal-close">
+      <span class="modal-close-title">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.39a2 2 0 0 1 1.99-2.18H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="tele-title">Téléprospection</span>
+      </span>
+      <button class="modal-close-btn" onclick="closeModal('modal-tele')" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-intro">Je génère des opportunités commerciales concrètes pour votre entreprise grâce à une prospection téléphonique structurée et ciblée. Mon approche : qualifier rigoureusement les prospects avant de vous les transmettre.</p>
+      <div class="accomplishments">
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.39a2 2 0 0 1 1.99-2.18H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.08 6.08l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><p class="acc-title">Prospection à froid & qualification</p><p class="acc-detail">Prise de contact téléphonique avec des prospects ciblés, identification des besoins, qualification selon vos critères et transmission des leads chauds.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><p class="acc-title">Prise de rendez-vous</p><p class="acc-detail">Organisation et confirmation de rendez-vous commerciaux directement dans votre agenda, avec rappels et gestion des no-shows.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+          <div><p class="acc-title">Scripting & argumentaire</p><p class="acc-detail">Rédaction ou adaptation de votre script d'appel, gestion des objections et amélioration continue du discours commercial pour maximiser les conversions.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div><p class="acc-title">Suivi & reporting des appels</p><p class="acc-detail">Rapport détaillé des campagnes d'appels (nombre de contacts, taux de transformation, RDV obtenus) pour mesurer le ROI de la prospection.</p></div>
+        </div>
+      </div>
+      <div class="modal-tags">
+        <span class="modal-tag">Prospection B2B</span>
+        <span class="modal-tag">Qualification de leads</span>
+        <span class="modal-tag">Prise de RDV</span>
+        <span class="modal-tag">Script d'appel</span>
+        <span class="modal-tag">CRM</span>
+        <span class="modal-tag">Reporting</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    const overlay = document.getElementById(id);
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // pause all videos first
+    document.querySelectorAll('video').forEach(v => v.pause());
+  }
+
+  function closeModal(id) {
+    const overlay = document.getElementById(id);
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    // pause videos in this modal
+    overlay.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
+  }
+
+  // Close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) closeModal(this.id);
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(o => closeModal(o.id));
+    }
+  });
+
+  // Keyboard support for service cards
+  document.querySelectorAll('.service-card[tabindex]').forEach(card => {
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+    });
+  });
+</script>
+
+</body>
+</html>
